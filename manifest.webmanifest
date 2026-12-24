@@ -1,7 +1,7 @@
 {
-  "name": "AI 商店 · 小久",
-  "short_name": "AI 商店",
-  "description": "让 AI，成为你的日常。ChatGPT Plus/Pro、Gemini Ultra、Claude、Grok 与 AI 订阅充值服务。",
+  "name": "Aether Xiaojiu",
+  "short_name": "Aether Xiaojiu",
+  "description": "Aether Xiaojiu 提供 ChatGPT Plus/Pro、Gemini、Claude、Grok 等 AI 服务。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8f7fc",
