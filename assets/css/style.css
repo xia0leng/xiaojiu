@@ -1122,3 +1122,162 @@ dialog.product-dialog::backdrop {
     padding: 1px 5px;
   }
 }
+
+/* =========================================================
+   v0.12 Clear In-Stock vs Sold-Out Contrast
+   ========================================================= */
+/* In-stock: crisp white card, emerald status pill, inviting purple action */
+.product:not(.is-soldout) {
+  background: #ffffff;
+}
+.status-dot {
+  padding: 2px 8px 2px 7px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+  flex: none;
+}
+.status-dot::before {
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+}
+.circle-go:not(.disabled) {
+  background: #f3eeff;
+  border-color: #d8c6ff;
+  color: #7c3aed;
+  font-weight: 700;
+}
+.product:hover .circle-go:not(.disabled),
+.circle-go:not(.disabled):hover,
+.circle-go:not(.disabled):focus-visible {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+}
+
+/* Sold-out: muted grey card, desaturated cover, frosted 暂时售罄 stamp */
+.product.is-soldout {
+  opacity: 1;
+  background: #f5f6f9;
+  border: 1px dashed #cfd5e1;
+  box-shadow: none;
+}
+.product.is-soldout:hover {
+  transform: none;
+  border-color: #cfd5e1;
+  box-shadow: none;
+}
+.product.is-soldout .product-cover-img {
+  filter: grayscale(72%) opacity(0.62);
+}
+.product.is-soldout:hover .product-cover-img {
+  transform: none;
+}
+.product.is-soldout .art.has-cover {
+  background: #e9ecf2;
+  border-color: #dde1ea;
+}
+.product.is-soldout .art.has-cover::after {
+  background: rgba(71, 85, 105, 0.62);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: none;
+}
+.soldout-stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+  pointer-events: none;
+}
+.product.is-soldout .motion-meta,
+.product.is-soldout .motion-meta > span:first-child {
+  color: #94a3b8;
+}
+.status-dot.soldout {
+  background: #eef1f6;
+  color: #64748b;
+  border-color: #cbd5e1;
+}
+.status-dot.soldout::before {
+  background: #94a3b8;
+  box-shadow: none;
+}
+.product.is-soldout .product-head h3 { color: #64748b; }
+.product.is-soldout .caption { color: #94a3b8; }
+.product.is-soldout .family-mini-options span {
+  background: #eef1f6;
+  border-color: #dde2eb;
+  color: #7b8496;
+}
+.product.is-soldout .product-bottom { border-top-color: #e3e7ee; }
+.product.is-soldout .price { color: #94a3b8; }
+.soldout-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #e9edf4;
+  border: 1px solid #d5dbe6;
+  color: #7b8496;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: not-allowed;
+  user-select: none;
+}
+.product.is-soldout .details-btn { color: #94a3b8; }
+.product.is-soldout .details-btn:hover { color: #64748b; }
+
+@media (max-width: 560px) {
+  .motion-meta { gap: 4px; }
+  .motion-meta > span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .status-dot {
+    padding: 1px 6px 1px 5px;
+    gap: 4px;
+    font-size: 9.5px;
+  }
+  .status-dot::before { width: 5px; height: 5px; }
+  .soldout-stamp {
+    padding: 4px 11px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+  .soldout-pill {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 370px) {
+  .status-dot { font-size: 9px; padding: 1px 5px 1px 4px; }
+  .soldout-pill { padding: 0 7px; font-size: 10.5px; }
+  .price { font-size: 18px; }
+}
